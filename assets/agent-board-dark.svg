@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 164" width="480" height="164" role="img">
+<title>agent-board</title>
+<rect x="1" y="1" width="478" height="162" rx="19" fill="#101326" stroke="#394365"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#fff8fc">
+<text x="27" y="40" font-size="16" font-weight="700" fill="#75e6d4" font-family="DejaVu Sans Mono, monospace">02  /  AGENT COORDINATION</text>
+<text x="25" y="111" font-size="42" font-weight="700" fill="#fff8fc">agent-board</text>
+<path d="M351 46H414L440 72V117H372L351 96Z M351 46L440 117 M414 46L372 117" fill="none" stroke="#394365" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="351" cy="46" r="9" stroke="#75e6d4" fill="#1e2541" stroke-width="3"/>
+<circle cx="414" cy="46" r="9" stroke="#75e6d4" fill="#1e2541" stroke-width="3"/>
+<circle cx="440" cy="117" r="9" stroke="#75e6d4" fill="#1e2541" stroke-width="3"/>
+<circle cx="372" cy="117" r="9" stroke="#75e6d4" fill="#1e2541" stroke-width="3"/>
+<circle cx="393" cy="80" r="9" stroke="#75e6d4" fill="#1e2541" stroke-width="3"/>
+
+</g></svg>
