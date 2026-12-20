@@ -12,28 +12,28 @@
   <a href="mailto:tp@dabney.moe"><b>Email</b></a>
 </p>
 
-## The Elysian systems stack
+I’m **Tyler Port**. I work on Rust kernels and bootloaders, and I run my own memory allocator on my machines. I’ve also been a founding engineer at two healthcare startups.
 
-How does a machine find its storage before the kernel starts? In my fork of [Sprout](https://github.com/tyler274/sprout), the UEFI bootloader starts on FAT32 and reads ZFS. Once the kernel takes over, it has to find the devices again.
+## Systems programming
 
-- **[moss](https://github.com/tyler274/moss-kernel)** · I extended this Rust kernel fork to [discover devices behind PCIe switches](https://github.com/tyler274/moss-kernel/commit/7389bd54) and [manage multiple NVMe controllers](https://github.com/tyler274/moss-kernel/commit/5e364914).
-- **[NixOS](https://github.com/tyler274/nixos)** · I built a hybrid live USB image and [automated boot and ZFS installation checks](https://github.com/tyler274/nixos/commit/1b39b7df) with QEMU and OVMF.
-- **[ElyLD](https://github.com/tyler274/ElyLD)** · My fork of Wild can link the x86-64 Linux kernel and glibc for a bootable system. The [QEMU boot test](https://github.com/tyler274/ElyLD/blob/HEAD/scripts/boot-test.sh) checks that the kernel reaches userspace.
-- **[ElyMalloc](https://github.com/tyler274/ElyMalloc)** · My Rust allocator has been stable as the primary system allocator on my own devices since September 2026. I also use it in [Elysian Studio](https://github.com/tyler274/elysian-studio), my Rust slicer for 3D printing.
+### Boot and storage
 
-## Rust, C and formal verification
+My fork of [Sprout](https://github.com/tyler274/sprout), a UEFI bootloader, starts on FAT32 and reads ZFS. Once the kernel takes over, it has to find the storage devices itself. In my fork of the [moss](https://github.com/tyler274/moss-kernel) kernel, I added support for [discovering devices behind PCIe switches](https://github.com/tyler274/moss-kernel/commit/7389bd54) and [managing multiple NVMe controllers](https://github.com/tyler274/moss-kernel/commit/5e364914).
 
-I work on both sides of the Rust foreign function interface (FFI). ElyMalloc exposes the mimalloc v3 C ABI to C callers. In the other direction, my Rust rewrite of [gssproxy](https://github.com/tyler274/gssproxy) calls the MIT Kerberos and GSSAPI C libraries.
+### Building and testing Linux systems
 
-I use Kani for bounded checks of [allocator layout and padding arithmetic](https://github.com/tyler274/ElyMalloc/blob/HEAD/rust/README.md#formal-verification-kani) and [XDR/gssx codec properties](https://github.com/tyler274/gssproxy/blob/HEAD/rust/gssproxy-proto/src/verification.rs), including whether encoded integers decode to their original values.
+- [ElyLD](https://github.com/tyler274/ElyLD), my fork of Wild, links the x86-64 Linux kernel and glibc for a bootable system. A [QEMU boot test](https://github.com/tyler274/ElyLD/blob/HEAD/scripts/boot-test.sh) checks that the kernel reaches userspace.
+- For [NixOS](https://github.com/tyler274/nixos), I built a hybrid live USB image and [automated boot and ZFS installation checks](https://github.com/tyler274/nixos/commit/1b39b7df) with QEMU and OVMF.
 
-## Founding engineering
+### Rust, C and formal verification
 
-**Coda Health** · As founding senior software engineer, I built the clinical MVP in under two months. I connected clinician and patient apps to Rust services and PostgreSQL, modeled care workflow synchronization in TLA+, and tested the implementation in the browser.
+[ElyMalloc](https://github.com/tyler274/ElyMalloc), my Rust rewrite of mimalloc v3, has been stable as the primary system allocator across my devices since September 2026. I also use it in [Elysian Studio](https://github.com/tyler274/elysian-studio), my 3D printing slicer.
 
-**Tivara** · As founding software engineer, I built the clinician interface and APIs and ran voice agent pilots for intake and scheduling at two U.S. clinical networks.
+C programs call the Rust allocator through the mimalloc v3 C ABI. My Rust rewrite of [gssproxy](https://github.com/tyler274/gssproxy) uses FFI in the other direction, calling the MIT Kerberos and GSSAPI C libraries.
 
-## Tools for working locally
+I use **Kani** for bounded checks of [allocator layout and padding arithmetic](https://github.com/tyler274/ElyMalloc/blob/HEAD/rust/README.md#formal-verification-kani) and [integer round trips in the XDR/gssx codec](https://github.com/tyler274/gssproxy/blob/HEAD/rust/gssproxy-proto/src/verification.rs).
+
+## Local developer tools
 
 <p align="center">
   <a href="https://github.com/tyler274/irontomb"><picture>
@@ -46,10 +46,14 @@ I use Kani for bounded checks of [allocator layout and padding arithmetic](https
   </picture></a>
 </p>
 
-[Irontomb](https://github.com/tyler274/irontomb) keeps a project board in IndexedDB in the browser or SQLite on desktop. A portable backup moves the board between them.
+[Irontomb](https://github.com/tyler274/irontomb) lets you move a project board between your browser (IndexedDB) and desktop (SQLite) with a portable backup.
 
-[agent-board](https://github.com/tyler274/agent-board) gives agents durable inboxes and atomic resource leases through a Rust library, CLI, or MCP server. The agents share one SQLite file. No background service is required.
+[agent-board](https://github.com/tyler274/agent-board) gives coding agents durable inboxes and atomic resource leases in one shared SQLite file. You can use the Rust library or CLI without a background service, or run it as an MCP server.
 
-## Parallel computing
+## Experience
 
-At **ZEISS**, I worked on real-time GPU and FPGA imaging. At **NASA JPL**, I ported Europa Lander orbital calculations to CUDA C++. I taught GPU programming and Rust at **Caltech**.
+At **Coda Health**, I built the clinical MVP in under two months, connecting clinician and patient apps to Rust services and PostgreSQL. I modeled care workflow synchronization in **TLA+** and tested the implementation in the browser.
+
+At **Tivara**, I built the clinician interface and APIs and piloted voice agents for intake and scheduling at two U.S. clinical networks.
+
+I worked on real-time GPU and FPGA imaging at **ZEISS** and ported Europa Lander orbital calculations to CUDA C++ at **NASA JPL**. At **Caltech**, I taught GPU programming and Rust.
