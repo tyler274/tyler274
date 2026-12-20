@@ -18,12 +18,18 @@ How does a machine find its storage before the kernel starts? In my fork of [Spr
 
 - **[moss](https://github.com/tyler274/moss-kernel)** · I extended this Rust kernel fork to [discover devices behind PCIe switches](https://github.com/tyler274/moss-kernel/commit/7389bd54) and [manage multiple NVMe controllers](https://github.com/tyler274/moss-kernel/commit/5e364914).
 - **[NixOS](https://github.com/tyler274/nixos)** · I built a hybrid live USB image and [automated boot and ZFS installation checks](https://github.com/tyler274/nixos/commit/1b39b7df) with QEMU and OVMF.
-- **[ElyLD](https://github.com/tyler274/ElyLD)** · My fork of Wild can patch an existing ELF binary in place on an incremental link.
-- **[ElyMalloc](https://github.com/tyler274/ElyMalloc)** · A Rust allocator that exposes the mimalloc v3 C ABI. I also use it in [Elysian Studio](https://github.com/tyler274/elysian-studio), my Rust slicer for 3D printing.
+- **[ElyLD](https://github.com/tyler274/ElyLD)** · My fork of Wild can link the x86-64 Linux kernel and glibc for a bootable system. The [QEMU boot test](https://github.com/tyler274/ElyLD/blob/HEAD/scripts/boot-test.sh) checks that the kernel reaches userspace.
+- **[ElyMalloc](https://github.com/tyler274/ElyMalloc)** · My Rust allocator has been stable as the primary system allocator on my own devices since September 2026. I also use it in [Elysian Studio](https://github.com/tyler274/elysian-studio), my Rust slicer for 3D printing.
+
+## Rust, C and formal verification
+
+I work on both sides of the Rust foreign function interface (FFI). ElyMalloc exposes the mimalloc v3 C ABI to C callers. In the other direction, my Rust rewrite of [gssproxy](https://github.com/tyler274/gssproxy) calls the MIT Kerberos and GSSAPI C libraries.
+
+I use Kani for bounded checks of [allocator layout and padding arithmetic](https://github.com/tyler274/ElyMalloc/blob/HEAD/rust/README.md#formal-verification-kani) and [XDR/gssx codec properties](https://github.com/tyler274/gssproxy/blob/HEAD/rust/gssproxy-proto/src/verification.rs), including whether encoded integers decode to their original values.
 
 ## Founding engineering
 
-**Coda Health** · As founding senior software engineer, I built the clinical MVP in under two months. I connected clinician and patient apps to Rust services, PostgreSQL, and mobile health data.
+**Coda Health** · As founding senior software engineer, I built the clinical MVP in under two months. I connected clinician and patient apps to Rust services and PostgreSQL, modeled care workflow synchronization in TLA+, and tested the implementation in the browser.
 
 **Tivara** · As founding software engineer, I built the clinician interface and APIs and ran voice agent pilots for intake and scheduling at two U.S. clinical networks.
 
