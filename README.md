@@ -18,7 +18,7 @@ I’m **Tyler Port**. I work on Rust kernels and bootloaders, and I run my own m
 
 ### Boot and storage
 
-My fork of [Sprout](https://github.com/tyler274/sprout), a UEFI bootloader, starts on FAT32 and reads ZFS. Once the kernel takes over, it has to find the storage devices itself. In my fork of the [moss](https://github.com/tyler274/moss-kernel) kernel, I added support for [discovering devices behind PCIe switches](https://github.com/tyler274/moss-kernel/commit/7389bd54) and [managing multiple NVMe controllers](https://github.com/tyler274/moss-kernel/commit/5e364914).
+[PhiLia093](https://github.com/tyler274/PhiLia093), my UEFI bootloader derived from Edera Sprout, starts on FAT32 and reads ZFS. Once the kernel takes over, it has to find the storage devices itself. In [Elysia](https://github.com/tyler274/Elysia), my standalone Linux-compatible Rust kernel (originating from `hexagonal-sun/moss-kernel`), I added support for [discovering devices behind PCIe switches](https://github.com/tyler274/Elysia/commit/7389bd54cb7dda1abf05145fc845cb1992cffd3b) and [managing multiple NVMe controllers](https://github.com/tyler274/Elysia/commit/5e36491451b6f0cff49d724f2ff985e2f4d6a048).
 
 ### Building and testing Linux systems
 
